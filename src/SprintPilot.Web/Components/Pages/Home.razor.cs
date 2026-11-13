@@ -54,6 +54,7 @@ public partial class Home {
  bool DailyMode=>screen=="workspace"&&workspaceMode=="Daily";
  IEnumerable<WorkItem> AllLoaded=>items.Concat(previousItems).Concat(related).DistinctBy(w=>w.Id);
  string[] TagSuggestions=>AllLoaded.Concat(tagHistory).SelectMany(w=>w.Tags).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToArray();
+ string[] DetailTagOptions(){var text=detailTags??"";var cut=text.LastIndexOf(';');var prefix=cut<0?"":text[..(cut+1)].TrimEnd()+" ";var entered=text.Split(';',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.OrdinalIgnoreCase);var current=cut<0?text.Trim():text[(cut+1)..].Trim();return TagSuggestions.Where(t=>!entered.Contains(t)||t.Equals(current,StringComparison.OrdinalIgnoreCase)).Select(t=>prefix+t).ToArray();}
  List<WorkItem> SelectedItems=>Visible.Where(w=>selected.Contains(w.Id)).ToList();
  string[] WorkspaceColumns=>prefs.Columns;
  IEnumerable<string> CommonStates {get {var sets=SelectedItems.Select(w=>meta!.Types.First(t=>t.Name==w.Type).States.Select(s=>s.Name).ToHashSet()).ToArray();if(sets.Length==0)return [];var common=sets[0];foreach(var set in sets.Skip(1))common.IntersectWith(set);return common.Order();}}
