@@ -21,7 +21,7 @@ These checks require Windows/Edge and, where stated, a non-production Azure DevO
 - [ ] A rejected edit rolls back and shows an actionable safe error.
 - [ ] Concurrent change in Azure DevOps causes a revision rejection, not lost updates.
 - [ ] Individual, all-visible and shift-range selection work; sort/filter retain selected IDs.
-- [ ] Hidden selected rows are included in the preview and selected count.
+- [ ] Select two work items and filter one out. Verify the selected count and bulk preview include only the visible item. Clear the filter and confirm that both selections return.
 - [ ] Bulk partial failure shows both successes and failures; retry fetches new values before review.
 - [ ] Sprint switching cancels outdated reads; cached results refresh without a page reload.
 - [ ] Side panel keeps the grid visible; parent and Azure DevOps links work.
