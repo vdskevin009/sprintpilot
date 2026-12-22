@@ -1,8 +1,20 @@
 # SprintPilot
 
-A local Azure DevOps sprint-management companion built with .NET 10, ASP.NET Core and Blazor Interactive Server. Azure DevOps is the source of truth. No Azure hosting, database, AI subscription or AI API key is required.
+Review a sprint and update work items in Azure DevOps from a local **.NET 10 and Blazor** app. You can preview a bulk change, see which items succeeded and revisit the ones that failed. Azure DevOps remains the source of truth.
 
-**Delivery status:** implementation supplied for local evaluation. Release build and automated application/HTTP-adapter checks pass. A real Azure DevOps tenant, Windows Credential Manager, Windows launch scripts and browser interactions still require the AVD acceptance checks in `docs/AVD-ACCEPTANCE.md`. Do not treat performance targets as measured results.
+## Try it without an Azure DevOps account
+
+1. [Launch the app from Visual Studio](#run-from-visual-studio-recommended) or use the [Windows installer](#double-click-installation-and-launch). Both require the .NET 10 SDK.
+2. Choose **Explore with demo data** on the welcome screen. The sample workspace runs in memory and requires no token.
+3. Select two work items and filter one out. Choose **+ Tag** and check the preview. Only the visible selection should change. Reload to start a fresh demo.
+
+## How the editor handles conflicts
+
+If someone updates a work item while you are editing it, the [Azure DevOps adapter](src/SprintPilot.AzureDevOps/AzureTracker.cs) checks the revision before applying your changes. The [tests for stale edits and partial success](tests/SprintPilot.UnitTests/Program.cs#L33-L36) show what happens when one item in a batch conflicts and another succeeds.
+
+[Architecture](#architecture) · [Build and test runs](https://github.com/vdskevin009/sprintpilot/actions) · [Windows acceptance checklist](docs/AVD-ACCEPTANCE.md)
+
+Automated tests use sample data and simulated HTTP responses. The checklist covers the checks that still need a live tenant, a Windows desktop and a browser, including Credential Manager and the launch scripts. Performance targets remain unmeasured.
 
 ## Run from Visual Studio (recommended)
 
@@ -161,7 +173,9 @@ The two test projects are dependency-free executable test harnesses, **not** `do
 
 Read metadata is cached per circuit for 15 minutes; Refresh invalidates it. Sprint snapshots are held in memory for immediate cached switching while a fresh request runs. Cancellation prevents superseded sprint requests from replacing newer views. Each successful edit invalidates sprint snapshots. Credentials are snapshotted per circuit so changing organizations in one tab does not retarget another tab's edits.
 
-Every existing-item write starts with a JSON Patch revision test. If a request times out after submission, the server may have applied it; refresh before retrying. Non-idempotent writes are never automatically replayed. Read operations have bounded retries for throttling/unavailability. Bulk changes are not a cross-item transaction.
+Work item edits start with a JSON Patch revision test. Each item in a batch succeeds or fails independently. If a write times out, refresh before trying again because the server may have applied it.
+
+**Retry limits.** The adapter can retry a request up to twice on HTTP 429 or 503. It excludes PATCH requests, new work items and comments. The same retry rule currently applies to branch deletion and pipeline creation. Check the resulting state in Azure DevOps before repeating either operation.
 
 ## Limits and troubleshooting
 
