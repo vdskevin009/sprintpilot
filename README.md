@@ -6,7 +6,11 @@ Review a sprint and update work items in Azure DevOps from a local **.NET 10 and
 
 1. [Launch the app from Visual Studio](#run-from-visual-studio-recommended) or use the [Windows installer](#double-click-installation-and-launch). Both require the .NET 10 SDK.
 2. Choose **Explore with demo data** on the welcome screen. The sample workspace runs in memory and requires no token.
-3. Select two work items and filter one out. Choose **+ Tag** and check the preview. Only the visible selection should change. Reload to start a fresh demo.
+3. Open **Sprint workspace → Overview**. Select two work items, then search for one by ID so the other disappears from the list.
+4. Choose **+ Tag**, enter `demo-review` and select **Review changes**. The preview should show only the visible work item.
+5. Select **Cancel**, then **Clear**. Both selections should reappear. Reload the page to reset the demo.
+
+To explore the planning charts separately, [generate a standalone HTML preview](docs/PLANNING.md#example-preview-and-tests) with the .NET 10 SDK.
 
 ## How the editor handles conflicts
 

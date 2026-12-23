@@ -1,6 +1,14 @@
 # Delivery validation
 
-Validated with .NET SDK 10.0.401 on Linux.
+## Automated checks
+
+The [Windows and Linux workflow](../.github/workflows/build.yml) runs a Release build, the unit and simulated HTTP integration checks, and a local publish. See the [latest runs](https://github.com/vdskevin009/sprintpilot/actions/workflows/build.yml) for results by commit.
+
+On December 22, 2026, [commit `b4e5dbb`](https://github.com/vdskevin009/sprintpilot/actions/runs/51110882267) passed 56 unit checks and 36 integration checks on each platform. The integration checks use simulated HTTP responses. Live tenant and desktop checks are tracked in the [Windows acceptance checklist](AVD-ACCEPTANCE.md).
+
+## Earlier Linux validation
+
+The results below describe an earlier planning release tested with .NET SDK 10.0.401 on Linux.
 
 | Check | Result |
 | --- | --- |
@@ -20,8 +28,8 @@ The two checked-in test executables require no Azure DevOps credentials. Their s
 
 Before using live sprint data, complete `AVD-ACCEPTANCE.md` in an appropriate test project.
 
-## Planning update
+### Planning update in that release
 
-The planning update builds with zero warnings/errors. All 62 executable checks pass. Five sample planning horizons were rendered successfully from the actual Blazor component into the standalone preview. The preview script passed JavaScript syntax validation; real browser interactions were not verified. This session's earlier managed-browser localhost restriction remains a verification limitation.
+The planning update built with zero warnings and errors. All 62 executable checks passed. Five sample planning horizons were rendered successfully from the actual Blazor component into the standalone preview. The preview script passed JavaScript syntax validation. The managed browser blocked localhost, so browser interactions remained unverified.
 
 Planning tests cover horizon boundaries, overlapping tags, deduplicated totals, unknown/invalid estimates, custom fields, per-person/per-sprint targets, zero-work members, 2,003-item pagination and incomplete-batch rejection. The planning dashboard makes no Azure DevOps mutations.
